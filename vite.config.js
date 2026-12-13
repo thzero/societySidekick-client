@@ -29,14 +29,14 @@ let configEnv = process.env.CONFIG_ENV || process.env.NODE_ENV;
 console.log('vue.config.NODE_ENV', configEnv);
 if (!configEnv)
 	configEnv = 'development';
+// _CONFIG holds keys, so only whether it was set is logged, never its contents.
 const config = process.env._CONFIG;
-console.log('vue.config._CONFIG', config);
+console.log('vue.config._CONFIG', config ? 'set' : 'not set');
 if (config) {
 	const filename = path.join(import.meta.dirname, `./src/config/${configEnv}.json`);
 	console.log('vue.config.filename', filename);
 	fs.writeFileSync(filename, config);
-	const contents = fs.readFileSync(filename, 'utf8');
-	console.log('vue.config.file', contents);
+	console.log('vue.config.file', 'written');
 }
 console.log('vue.config._CONFIG_ENV', configEnv);
 

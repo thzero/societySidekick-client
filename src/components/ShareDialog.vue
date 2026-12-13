@@ -160,7 +160,8 @@ export default {
 			if (!gameSystem)
 				return;
 
-			let url = `${window.location.protocol}//${window.location.hostname}${window.location.port ? ':' : ''}${window.location.port}/#/${props.url}/`;
+			// The router uses history mode (createWebHistory), so no '#/'.
+			let url = `${window.location.origin}/${props.url}/`;
 			url += AppUtility.generateShareKeyForUser(serviceStore.user, gameSystem.friendlyId);
 			shareUrl.value = url;
 		};
